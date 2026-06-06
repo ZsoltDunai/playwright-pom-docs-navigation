@@ -2,7 +2,6 @@ import { expect } from '@playwright/test';
 import { Paths } from './constants';
 import { BasePage } from './base.page';
 import { PageFactory } from './page-factory';
-import { InstallationPage } from './docs/installation.page';
 
 export class HomePage extends BasePage {
   readonly heroHeading = this.page.getByRole('heading', { level: 1 });
@@ -18,10 +17,14 @@ export class HomePage extends BasePage {
     await expect(this.getStartedLink).toBeVisible();
   }
 
-  async clickGetStarted(): Promise<InstallationPage> {
+  async clickGetStarted(): Promise<ReturnType<PageFactory['installationPage']>> {
     await this.getStartedLink.click();
-    const installationPage = new PageFactory(this.page).installationPage();
+    const installationPage = this.pages.installationPage();
     await installationPage.expectOnPage();
     return installationPage;
+  }
+
+  private get pages(): PageFactory {
+    return new PageFactory(this.page);
   }
 }

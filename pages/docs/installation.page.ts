@@ -2,7 +2,6 @@ import { expect } from '@playwright/test';
 import { Paths } from '../constants';
 import { PageFactory } from '../page-factory';
 import { DocsLayoutPage } from './docs-layout.page';
-import { WritingTestsPage } from './writing-tests.page';
 
 export class InstallationPage extends DocsLayoutPage {
   readonly heading = this.page.getByRole('heading', { name: 'Installation', level: 1 });
@@ -17,10 +16,14 @@ export class InstallationPage extends DocsLayoutPage {
     await expect(this.heading).toBeVisible();
   }
 
-  async goToWritingTests(): Promise<WritingTestsPage> {
+  async goToWritingTests(): Promise<ReturnType<PageFactory['writingTestsPage']>> {
     await this.openSidebarPage('Writing tests');
-    const writingTestsPage = new PageFactory(this.page).writingTestsPage();
+    const writingTestsPage = this.pages.writingTestsPage();
     await writingTestsPage.expectOnPage();
     return writingTestsPage;
+  }
+
+  private get pages(): PageFactory {
+    return new PageFactory(this.page);
   }
 }
