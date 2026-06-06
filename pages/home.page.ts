@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { Paths } from './constants';
 import { BasePage } from './base.page';
+import { PageFactory } from './page-factory';
 import { InstallationPage } from './docs/installation.page';
 
 export class HomePage extends BasePage {
@@ -19,7 +20,7 @@ export class HomePage extends BasePage {
 
   async clickGetStarted(): Promise<InstallationPage> {
     await this.getStartedLink.click();
-    const installationPage = new InstallationPage(this.page);
+    const installationPage = new PageFactory(this.page).installationPage();
     await installationPage.expectOnPage();
     return installationPage;
   }

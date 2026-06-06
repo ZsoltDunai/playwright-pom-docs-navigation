@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { PLAYWRIGHT_BASE_URL } from './pages/constants';
 
 export default defineConfig({
   testDir: './tests',
@@ -8,7 +9,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'https://playwright.dev',
+    baseURL: PLAYWRIGHT_BASE_URL,
     trace: 'on-first-retry',
   },
   projects: [

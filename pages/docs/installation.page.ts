@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { Paths } from '../constants';
+import { PageFactory } from '../page-factory';
 import { DocsLayoutPage } from './docs-layout.page';
 import { WritingTestsPage } from './writing-tests.page';
 
@@ -18,7 +19,7 @@ export class InstallationPage extends DocsLayoutPage {
 
   async goToWritingTests(): Promise<WritingTestsPage> {
     await this.openSidebarPage('Writing tests');
-    const writingTestsPage = new WritingTestsPage(this.page);
+    const writingTestsPage = new PageFactory(this.page).writingTestsPage();
     await writingTestsPage.expectOnPage();
     return writingTestsPage;
   }
